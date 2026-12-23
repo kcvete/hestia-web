@@ -1,0 +1,1 @@
+const n={Wave:"66 52 220 290",Search:"70 52 236 290",Sleep:"56 44 236 298",Confused:"50 44 236 298",Celebrate:"34 40 232 302",Reading:"62 52 200 290",Cart:"22 46 344 312",Calendar:"66 52 246 290",HighFive:"64 48 322 294",Timer:"66 52 240 290",Clipboard:"62 52 200 290"};function i(e,a){const[,,r,t]=e.split(" ").map(Number);return Math.round(a*t/r)}export{n as P,i as h};

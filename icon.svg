@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Hestia">
+  <defs>
+    <linearGradient id="flame" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#7c2d12" />
+      <stop offset="45%" stop-color="#c2410c" />
+      <stop offset="80%" stop-color="#f29d70" />
+      <stop offset="100%" stop-color="#fde68a" />
+    </linearGradient>
+    <linearGradient id="hearth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5a2010" />
+      <stop offset="100%" stop-color="#3d160b" />
+    </linearGradient>
+  </defs>
+
+  <!-- Full bleed so the icon also works as `purpose: maskable`; the glyph below
+       stays inside the inner 80% safe zone that aggressive masks leave alone. -->
+  <rect width="512" height="512" fill="#fdf5f0" />
+
+  <!-- 32×32 hearth-and-flame from the favicon, scaled 12× and centred. -->
+  <g transform="translate(64 64) scale(12)">
+    <rect x="3" y="22" width="26" height="6" rx="2" fill="url(#hearth)" />
+    <path
+      d="M16 3 C 12.5 7 11 10 11 13.5 C 11 16.5 8.5 17 9 20 C 9.3 22 11.5 23 14 23 C 12.5 21 12 19.5 13 18 C 13.5 19 15 20 15 18.5 C 15 16 13.5 14.5 15 11.5 C 16 14 19 15 19.5 18 C 20 20.5 19 22.5 21 23 C 23 23 24.5 21 24.5 18 C 24.5 13 20 9 17 4 Z"
+      fill="url(#flame)"
+      stroke="#5a2010"
+      stroke-width="0.6"
+    />
+    <circle cx="16" cy="19.5" r="1.4" fill="#fde68a" opacity="0.9" />
+  </g>
+</svg>

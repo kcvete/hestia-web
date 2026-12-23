@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/hestia-web/favicon.svg" />
+    <!-- iOS ignores SVG touch icons and paints transparency black: a full-bleed PNG. -->
+    <link rel="apple-touch-icon" href="/hestia-web/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/hestia-web/manifest.webmanifest" />
+    <!-- `viewport-fit=cover` so the sticky header sits under the notch instead of
+         beside it once the app is installed to the home screen. The keyboard makes the
+         page shorter, so the list's add box stays above it. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <!-- `sand` / `coal-900`, the page backdrop the header sits on. `+layout.svelte`
+         rewrites both once the user pins a mode against the OS. -->
+    <meta name="theme-color" content="#eae1d3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Hestia" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Hestia — Recipe Library</title>
+    <!-- Runs before first paint so a stored theme never flashes the other mode;
+         `+layout.svelte` takes over once mounted. -->
+    <script>
+      try {
+        var t = localStorage.getItem('hestia.theme');
+        if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches))
+          document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+    <!-- Boot watchdog: a build so broken the app never mounts cannot show its own
+         "Update available" toast. If nothing has mounted after 8 s and a newer
+         service worker is (or becomes) installed, activate it and reload — once
+         per tab session (`+layout.svelte` clears the flag after a good mount), so
+         a fix that is itself broken cannot loop. -->
+    <script>
+      (function () {
+        try {
+          var sw = navigator.serviceWorker;
+          if (!sw || !sw.controller) return;
+          var KEY = 'hestia.swRescue';
+          setTimeout(function () {
+            try {
+              if (document.documentElement.hasAttribute('data-hestia-mounted')) return;
+              if (sessionStorage.getItem(KEY)) return;
+            } catch (e) {
+              return;
+            }
+            sw.getRegistration().then(function (reg) {
+              if (!reg) return;
+              function take(worker) {
+                try {
+                  sessionStorage.setItem(KEY, '1');
+                } catch (e) {
+                  return;
+                }
+                sw.addEventListener('controllerchange', function () {
+                  location.reload();
+                });
+                worker.postMessage({ type: 'SKIP_WAITING' });
+              }
+              function watch(worker) {
+                if (!worker) return;
+                if (worker.state === 'installed') return take(worker);
+                worker.addEventListener('statechange', function () {
+                  if (worker.state === 'installed') take(worker);
+                });
+              }
+              if (reg.waiting) return take(reg.waiting);
+              if (reg.installing) return watch(reg.installing);
+              reg.update().then(function () {
+                watch(reg.waiting || reg.installing);
+              }, function () {});
+            });
+          }, 8000);
+        } catch (e) {}
+      })();
+    </script>
+    <link href="/hestia-web/_app/immutable/entry/start.D7OI1eJq.js" rel="modulepreload">
+		<link href="/hestia-web/_app/immutable/chunks/DInpCcDR.js" rel="modulepreload">
+		<link href="/hestia-web/_app/immutable/chunks/Buh6nPwB.js" rel="modulepreload">
+		<link href="/hestia-web/_app/immutable/chunks/BTRoafJ8.js" rel="modulepreload">
+		<link href="/hestia-web/_app/immutable/entry/app.DSwHCGJJ.js" rel="modulepreload">
+		<link href="/hestia-web/_app/immutable/chunks/C1FmrZbK.js" rel="modulepreload">
+		<link href="/hestia-web/_app/immutable/chunks/CFUKm3ph.js" rel="modulepreload">
+		<link href="/hestia-web/_app/immutable/nodes/0.BhjBvVVG.js" rel="modulepreload">
+		<link href="/hestia-web/_app/immutable/chunks/CM4j2JWC.js" rel="modulepreload">
+		<link href="/hestia-web/_app/immutable/chunks/DiPMe-de.js" rel="modulepreload">
+		<link href="/hestia-web/_app/immutable/chunks/u8WugDBu.js" rel="modulepreload">
+		<link href="/hestia-web/_app/immutable/chunks/D7QZnl8u.js" rel="modulepreload">
+		<link href="/hestia-web/_app/immutable/chunks/D_oxMaRp.js" rel="modulepreload">
+		<link href="/hestia-web/_app/immutable/chunks/BNYtRqEG.js" rel="modulepreload">
+		<link href="/hestia-web/_app/immutable/chunks/BNfEOwgS.js" rel="modulepreload">
+		<link href="/hestia-web/_app/immutable/chunks/DOT216HS.js" rel="modulepreload">
+		<link href="/hestia-web/_app/immutable/chunks/DZvRyQTL.js" rel="modulepreload">
+		<link href="/hestia-web/_app/immutable/chunks/D3pA6Flq.js" rel="modulepreload">
+		<link href="/hestia-web/_app/immutable/chunks/BDUO3d0a.js" rel="modulepreload">
+		<link href="/hestia-web/_app/immutable/chunks/CKOmY_LI.js" rel="modulepreload">
+		<link href="/hestia-web/_app/immutable/chunks/CsvH-u3r.js" rel="modulepreload">
+		<link href="/hestia-web/_app/immutable/chunks/DIjLL-J7.js" rel="modulepreload">
+		
+		<link href="/hestia-web/_app/immutable/assets/0.Ci_AmonH.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents">
+			<script>
+				{
+					__sveltekit_1uyltyy = {
+						base: "/hestia-web",
+						assets: "/hestia-web"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("/hestia-web/_app/immutable/entry/start.D7OI1eJq.js"),
+						import("/hestia-web/_app/immutable/entry/app.DSwHCGJJ.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element);
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+function o(t){const r=document.documentElement,e=()=>r.style.setProperty("--start-bar",getComputedStyle(t).position==="fixed"?`${t.offsetHeight}px`:"0px"),s=new ResizeObserver(e);return s.observe(t),window.addEventListener("resize",e),e(),{destroy(){s.disconnect(),window.removeEventListener("resize",e),r.style.removeProperty("--start-bar")}}}export{o as s};
